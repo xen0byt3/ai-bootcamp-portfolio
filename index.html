@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6d42c8">
+  <title>27 Days of AI Prompting for Automation</title>
+
+  <script>
+    // Edit one object per day. Replace Day 1's link placeholders before publishing.
+    const courseDays = [
+      { day: 1, title: "AI Myth or Fact game", status: "Done", githubUrl: "https://github.com/xen0byt3/ai-bootcamp-day-01", liveUrl: "https://ai-bootcamp-day-01.vercel.app/" },
+      { day: 2, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 3, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 4, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 5, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 6, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 7, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 8, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 9, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 10, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 11, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 12, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 13, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 14, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 15, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 16, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 17, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 18, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 19, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 20, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 21, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 22, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 23, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 24, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 25, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 26, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" },
+      { day: 27, title: "Coming soon", status: "Pending", githubUrl: "", liveUrl: "" }
+    ];
+  </script>
+
+  <style>
+    /* Keep the page simple, readable, and easy to use on small screens. */
+    :root {
+      color-scheme: light;
+      --purple: #6d42c8;
+      --purple-dark: #4e2e98;
+      --purple-pale: #f2edff;
+      --ink: #241c33;
+      --muted: #6c6578;
+      --line: #e8e3ef;
+      --gray-card: #f2f2f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 20px 56px;
+      background:
+        radial-gradient(circle at 8% 0, #e9e1ff 0, transparent 28rem),
+        #faf9fc;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(100%, 1120px);
+      margin: 0 auto;
+    }
+
+    .hero {
+      max-width: 720px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--purple);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      line-height: 1.6;
+    }
+
+    .progress-panel {
+      max-width: 680px;
+      margin: 28px auto 0;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      text-align: left;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      font-weight: 750;
+    }
+
+    #progress-text { color: var(--purple-dark); }
+    .progress-label { color: var(--muted); }
+
+    .progress-track {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eeeaf4;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #9675df, var(--purple));
+      transition: width 250ms ease;
+    }
+
+    .section-heading {
+      margin: 0 0 18px;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 16px;
+    }
+
+    .day-card {
+      min-height: 190px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--gray-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-card.done {
+      border-color: #d7c9f5;
+      background: linear-gradient(145deg, #fff, var(--purple-pale));
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .day-number {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 750;
+    }
+
+    .done .day-number { color: var(--purple-dark); }
+
+    .status {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #e5e5e9;
+      color: #55515d;
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .done .status {
+      background: var(--purple);
+      color: white;
+    }
+
+    .day-title {
+      margin: 22px 0 18px;
+      font-size: 1.2rem;
+      line-height: 1.35;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 9px 13px;
+      border: 1px solid #d9c9f7;
+      border-radius: 11px;
+      background: white;
+      color: var(--purple-dark);
+      font-size: 0.9rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      border-color: var(--purple);
+      background: var(--purple-pale);
+      text-decoration: underline;
+    }
+
+    .card-link:focus-visible {
+      outline: 3px solid #c8b5f3;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 24px 14px 40px; }
+      .hero { margin-bottom: 28px; }
+      .progress-panel { padding: 16px; }
+      .day-grid { grid-template-columns: 1fr; }
+      .day-card { min-height: 160px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">My learning journey</p>
+      <h1>27 Days of AI Prompting for Automation</h1>
+      <p class="subtitle">One small project each day. Follow along as I learn and build.</p>
+
+      <section class="progress-panel" aria-label="Course progress">
+        <div class="progress-top">
+          <span class="progress-label">Progress</span>
+          <span id="progress-text">0 / 27 complete</span>
+        </div>
+        <div
+          id="progress-track"
+          class="progress-track"
+          role="progressbar"
+          aria-label="Course completion"
+          aria-valuemin="0"
+          aria-valuemax="27"
+          aria-valuenow="0"
+        >
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </section>
+    </header>
+
+    <section aria-labelledby="days-heading">
+      <h2 id="days-heading" class="section-heading">Daily activities</h2>
+      <div id="day-grid" class="day-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    // Build the cards and calculate progress from the editable list above.
+    const dayGrid = document.getElementById("day-grid");
+    const progressText = document.getElementById("progress-text");
+    const progressTrack = document.getElementById("progress-track");
+    const progressFill = document.getElementById("progress-fill");
+    const completedCount = courseDays.filter(function (item) {
+      return item.status === "Done";
+    }).length;
+
+    progressText.textContent = completedCount + " / " + courseDays.length + " complete";
+    progressTrack.setAttribute("aria-valuemax", String(courseDays.length));
+    progressTrack.setAttribute("aria-valuenow", String(completedCount));
+    progressFill.style.width = (completedCount / courseDays.length * 100) + "%";
+
+    // Create each card with text nodes so titles are shown as text, not HTML.
+    courseDays.forEach(function (item) {
+      const isDone = item.status === "Done";
+      const card = document.createElement("article");
+      card.className = "day-card " + (isDone ? "done" : "pending");
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+
+      const dayNumber = document.createElement("span");
+      dayNumber.className = "day-number";
+      dayNumber.textContent = "DAY " + item.day;
+
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = item.status;
+
+      top.append(dayNumber, status);
+
+      const title = document.createElement("h3");
+      title.className = "day-title";
+      title.textContent = item.title;
+      card.append(top, title);
+
+      // Pending days have no links; completed days show the links from their data.
+      if (isDone) {
+        const links = document.createElement("div");
+        links.className = "card-links";
+
+        const githubLink = document.createElement("a");
+        githubLink.className = "card-link";
+        githubLink.href = item.githubUrl;
+        githubLink.target = "_blank";
+        githubLink.rel = "noopener noreferrer";
+        githubLink.textContent = "GitHub";
+
+        const liveLink = document.createElement("a");
+        liveLink.className = "card-link";
+        liveLink.href = item.liveUrl;
+        liveLink.target = "_blank";
+        liveLink.rel = "noopener noreferrer";
+        liveLink.textContent = "Live demo";
+
+        links.append(githubLink, liveLink);
+        card.append(links);
+      }
+
+      dayGrid.append(card);
+    });
+  </script>
+</body>
+</html>
